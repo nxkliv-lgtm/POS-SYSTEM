@@ -1,0 +1,12 @@
+<form action="{{ isset($customer) ? route('customers.update', $customer) : route('customers.store') }}" method="POST" class="max-w-2xl space-y-4 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+    @csrf
+    @if (isset($customer)) @method('PUT') @endif
+    <div><label for="name" class="mb-1 block text-sm font-medium">Full name</label><input id="name" name="name" value="{{ old('name', $customer->name ?? '') }}" required class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-700 dark:bg-slate-950">@error('name')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror</div>
+    <div class="grid gap-4 sm:grid-cols-2">
+        <div><label for="phone" class="mb-1 block text-sm font-medium">Phone</label><input id="phone" name="phone" value="{{ old('phone', $customer->phone ?? '') }}" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-700 dark:bg-slate-950">@error('phone')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror</div>
+        <div><label for="email" class="mb-1 block text-sm font-medium">Email</label><input id="email" type="email" name="email" value="{{ old('email', $customer->email ?? '') }}" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-700 dark:bg-slate-950">@error('email')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror</div>
+    </div>
+    <div><label for="address" class="mb-1 block text-sm font-medium">Address</label><textarea id="address" name="address" rows="2" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-700 dark:bg-slate-950">{{ old('address', $customer->address ?? '') }}</textarea>@error('address')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror</div>
+    <div><label for="notes" class="mb-1 block text-sm font-medium">Notes</label><textarea id="notes" name="notes" rows="3" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-700 dark:bg-slate-950">{{ old('notes', $customer->notes ?? '') }}</textarea>@error('notes')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror</div>
+    <div class="flex gap-3"><button class="rounded-lg bg-emerald-500 px-4 py-2 font-semibold text-slate-950">{{ isset($customer) ? 'Save changes' : 'Add customer' }}</button><a href="{{ route('customers.index') }}" class="rounded-lg border border-slate-300 px-4 py-2 dark:border-slate-700">Cancel</a></div>
+</form>
